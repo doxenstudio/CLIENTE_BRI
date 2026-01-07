@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brindis Burger | Gourmet Experience</title>
+    
+    <!-- Fuentes Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animaciones -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#D90429',      
+                            darkRed: '#8D0801',  
+                            black: '#0f0f0f',    
+                            cream: '#F9F7F2', 
+                            gold: '#C5A059'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        header: ['Oswald', 'sans-serif'],
+                        display: ['Anton', 'sans-serif']
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to bottom, rgba(15,15,15,0.3), rgba(15,15,15,0.8)), url('https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=2565&auto=format&fit=crop')",
+                        'texture': "url('https://www.transparenttextures.com/patterns/concrete-wall.png')"
+                    },
+                    animation: {
+                        'scroll': 'scroll 45s linear infinite',
+                    },
+                    keyframes: {
+                        scroll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Lenis CSS */
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        .nav-blur {
+            background-color: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Card Styles */
+        .menu-card {
+            background-color: white;
+            padding: 2rem;
+            border: 1px solid #f3f4f6;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-color: #D90429;
+            z-index: 10;
+        }
+
+        .badge-premium {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #0f0f0f;
+            color: white;
+            font-size: 0.65rem;
+            padding: 0.25rem 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- LOGICA SLIDER CARTA --- */
+        #menu-wrapper {
+            overflow: hidden;
+            width: 100%;
+            transition: height 0.4s ease-out; 
+        }
+
+        #menu-track {
+            display: flex;
+            width: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            align-items: flex-start;
+        }
+
+        .menu-section {
+            min-width: 100%;
+            width: 100%;
+            flex-shrink: 0;
+            padding: 20px 4px; 
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .category-scroll-container {
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        /* Pausar animación al hover para el carrusel */
+        .hover-pause:hover {
+            animation-play-state: paused;
+        }
+
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-black antialiased flex flex-col min-h-screen font-sans selection:bg-brand-red selection:text-white overflow-x-hidden">
+
+    <!-- NAVEGACIÓN -->
+    <nav class="fixed w-full z-50 nav-blur text-white transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#inicio" class="text-3xl font-header font-bold tracking-widest uppercase flex items-center gap-2 group" onclick="lenis.scrollTo('#inicio')">
+                <div class="bg-brand-red p-1 rounded-sm group-hover:rotate-12 transition-transform duration-300">
+                    <i class="fa-solid fa-burger text-white text-xl"></i>
+                </div> 
+                <span class="text-white">BRINDIS</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-10 font-header text-sm tracking-[0.2em] uppercase font-medium">
+                <button onclick="lenis.scrollTo('#inicio')" class="hover:text-brand-red transition-colors relative group">Inicio</button>
+                <button onclick="lenis.scrollTo('#esencia')" class="hover:text-brand-red transition-colors relative group">Filosofía</button>
+                <button onclick="lenis.scrollTo('#carta')" class="hover:text-brand-red transition-colors relative group">La Carta</button>
+                <button onclick="lenis.scrollTo('#ubicacion')" class="hover:text-brand-red transition-colors relative group">Ubicación</button>
+                <button onclick="lenis.scrollTo('#resenas')" class="hover:text-brand-red transition-colors relative group">Opiniones</button>
+                <a href="tel:983583752" class="bg-white text-brand-black px-6 py-2 border border-white hover:bg-brand-red hover:text-white hover:border-brand-red transition-all duration-300 font-bold">RESERVAR</a>
+            </div>
+
+            <button class="md:hidden text-2xl text-white hover:text-brand-red transition-colors" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+        
+        <div id="mobile-menu" class="hidden bg-brand-black/95 backdrop-blur-xl absolute w-full left-0 top-full h-screen border-t border-white/10 z-50">
+            <div class="flex flex-col p-10 gap-8 font-header text-2xl tracking-widest text-center uppercase">
+                <button onclick="lenis.scrollTo('#inicio'); document.getElementById('mobile-menu').classList.add('hidden')" class="hover:text-brand-red">Inicio</button>
+                <button onclick="lenis.scrollTo('#esencia'); document.getElementById('mobile-menu').classList.add('hidden')" class="hover:text-brand-red">Filosofía</button>
+                <button onclick="lenis.scrollTo('#carta'); document.getElementById('mobile-menu').classList.add('hidden')" class="hover:text-brand-red">Carta</button>
+                <button onclick="lenis.scrollTo('#ubicacion'); document.getElementById('mobile-menu').classList.add('hidden')" class="hover:text-brand-red">Ubicación</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="inicio" class="h-[85vh] bg-hero-pattern bg-cover bg-center flex items-center justify-center text-center px-4 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-30 pointer-events-none"></div>
+        <div class="max-w-5xl relative z-10 pt-10" data-aos="fade-up">
+            <h1 class="text-7xl md:text-[10rem] font-display font-black text-white leading-[0.85] uppercase mb-6 drop-shadow-2xl">
+                Brindis<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red to-red-600">Burger</span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-2xl font-light mb-12 tracking-wide max-w-2xl mx-auto">
+                Pasión por la carne de buey.
+            </p>
+            <div class="flex justify-center">
+                <button onclick="lenis.scrollTo('#carta')" class="bg-brand-red px-10 py-4 font-header font-bold text-lg uppercase tracking-wider text-white shadow-2xl hover:bg-white hover:text-brand-red transition-all duration-300">
+                    Ver Menú Completo
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- INFO ICONS BAR -->
+    <section class="py-12 bg-white border-b border-gray-100 relative z-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x-0 md:divide-x divide-gray-100">
+                <div class="group px-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="text-brand-red mb-2 text-2xl"><i class="fa-solid fa-dog"></i></div>
+                    <h3 class="font-header uppercase font-bold text-sm mb-1">Pet Friendly</h3>
+                    <p class="text-xs text-gray-500 font-light">Se admiten perros</p>
+                </div>
+                <div class="group px-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-brand-red mb-2 text-2xl"><i class="fa-solid fa-beer-mug-empty"></i></div>
+                    <h3 class="font-header uppercase font-bold text-sm mb-1">Cerveza & Café</h3>
+                    <p class="text-xs text-gray-500 font-light">Especialidades</p>
+                </div>
+                <div class="group px-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-brand-red mb-2 text-2xl"><i class="fa-solid fa-martini-glass-citrus"></i></div>
+                    <h3 class="font-header uppercase font-bold text-sm mb-1">Ambiente</h3>
+                    <p class="text-xs text-gray-500 font-light">Acogedor y Casual</p>
+                </div>
+                <div class="group px-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-brand-red mb-2 text-2xl"><i class="fa-regular fa-calendar-check"></i></div>
+                    <h3 class="font-header uppercase font-bold text-sm mb-1">Reservas</h3>
+                    <p class="text-xs text-gray-500 font-light">983 58 37 52</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCION: NUESTRA ESENCIA (INFO DE PRODUCTO) -->
+    <section id="esencia" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-gray-50 skew-x-12 translate-x-20 z-0"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-brand-red font-header tracking-[0.3em] uppercase text-sm font-bold block mb-2">Ingredientes Reales</span>
+                <h2 class="text-5xl md:text-6xl font-display text-brand-black uppercase leading-none">Nuestra Esencia</h2>
+                <div class="w-16 h-1 bg-brand-black mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Col 1 -->
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="0">
+                    <div class="overflow-hidden rounded-sm mb-6 h-64 shadow-lg border-b-4 border-brand-red">
+                        <img src="https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?q=80&w=2670&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Carne">
+                    </div>
+                    <h3 class="font-display text-3xl uppercase mb-4">Carne de Buey</h3>
+                    <p class="text-gray-600 leading-relaxed font-light">
+                        100% auténtica carne de buey. Sin conservantes, sin congelar. Picada diariamente para garantizar la textura perfecta y el sabor más intenso en cada mordisco.
+                    </p>
+                </div>
+
+                <!-- Col 2 -->
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="overflow-hidden rounded-sm mb-6 h-64 shadow-lg border-b-4 border-brand-red">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=2672&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Pan">
+                    </div>
+                    <h3 class="font-display text-3xl uppercase mb-4">Pan Brioche</h3>
+                    <p class="text-gray-600 leading-relaxed font-light">
+                        Nuestro exclusivo pan Brioche Potato Roll. Tierno, ligeramente dulce y con la consistencia ideal para aguantar todos los jugos sin romperse.
+                    </p>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="overflow-hidden rounded-sm mb-6 h-64 shadow-lg border-b-4 border-brand-red">
+                        <img src="https://images.unsplash.com/photo-1472476443507-c7a392dd6182?q=80&w=2670&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Salsas">
+                    </div>
+                    <h3 class="font-display text-3xl uppercase mb-4">Salsas Caseras</h3>
+                    <p class="text-gray-600 leading-relaxed font-light">
+                        El secreto está en la salsa. Desde nuestra BBQ casera hasta la Mayo Trufada, elaboramos nuestras propias recetas para darle ese toque único Brindis.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CARTA INTERACTIVA -->
+    <section id="carta" class="py-24 bg-brand-cream relative min-h-screen">
+        <div class="container mx-auto px-4 max-w-7xl relative z-10">
+            
+            <div class="text-center mb-12">
+                <span class="text-brand-red font-header tracking-[0.3em] uppercase text-sm font-bold block mb-2">Gourmet Selection</span>
+                <h2 class="text-5xl md:text-7xl font-display text-brand-black uppercase leading-none">Nuestra Carta</h2>
+                <div class="w-24 h-1 bg-brand-red mx-auto mt-6"></div>
+            </div>
+
+            <!-- TABS -->
+            <div id="menu-anchor" class="absolute -top-28"></div> 
+            
+            <div class="sticky top-20 z-30 bg-brand-cream/95 backdrop-blur-sm mb-8 border-b border-gray-200">
+                <div class="flex overflow-x-auto gap-3 md:justify-center px-2 category-scroll-container no-scrollbar" id="category-nav">
+                    <button onclick="filterMenu('burgers')" class="cat-btn bg-brand-black text-white px-6 py-3 rounded-full font-header uppercase tracking-wider whitespace-nowrap hover:bg-brand-red transition-all text-sm shadow-md ring-offset-2 focus:ring-2 ring-brand-black cursor-pointer">Hamburguesas</button>
+                    <button onclick="filterMenu('raciones')" class="cat-btn bg-white text-brand-black border border-gray-200 px-6 py-3 rounded-full font-header uppercase tracking-wider whitespace-nowrap hover:border-brand-black transition-all text-sm hover:shadow-md cursor-pointer">Raciones</button>
+                    <button onclick="filterMenu('nachos')" class="cat-btn bg-white text-brand-black border border-gray-200 px-6 py-3 rounded-full font-header uppercase tracking-wider whitespace-nowrap hover:border-brand-black transition-all text-sm hover:shadow-md cursor-pointer">Nachos & Patatas</button>
+                    <button onclick="filterMenu('combos')" class="cat-btn bg-white text-brand-black border border-gray-200 px-6 py-3 rounded-full font-header uppercase tracking-wider whitespace-nowrap hover:border-brand-black transition-all text-sm hover:shadow-md cursor-pointer">Combos</button>
+                    <button onclick="filterMenu('ensaladas')" class="cat-btn bg-white text-brand-black border border-gray-200 px-6 py-3 rounded-full font-header uppercase tracking-wider whitespace-nowrap hover:border-brand-black transition-all text-sm hover:shadow-md cursor-pointer">Ensaladas</button>
+                    <button onclick="filterMenu('bebidas')" class="cat-btn bg-white text-brand-black border border-gray-200 px-6 py-3 rounded-full font-header uppercase tracking-wider whitespace-nowrap hover:border-brand-black transition-all text-sm hover:shadow-md cursor-pointer">Bebidas & Postres</button>
+                </div>
+            </div>
+
+            <!-- CONTENEDOR CARTA -->
+            <div id="menu-wrapper">
+                <div id="menu-track">
+
+                    <!-- 1. HAMBURGUESAS -->
+                    <div id="menu-burgers" class="menu-section">
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Big Mama</h4><span class="font-bold text-lg text-brand-red">12.50 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Buey en pan brioche potato, bacon, queso cheddar, relish de tomate, pulled pork bbq y hot sauce.</p>
+                                </div>
+                            </div>
+                            <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Presumida</h4><span class="font-bold text-lg text-brand-red">11.00 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Buey en pan rústico, bacon, mix de lechugas, dos tiras de queso brie plancha, salsa miel y pimienta.</p>
+                                </div>
+                            </div>
+                            <div class="menu-card">
+                                <div class="badge-premium">Premium</div>
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Smile</h4><span class="font-bold text-lg text-brand-red">15.00 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Rubia gallega, cebolla, cheddar, mayo chipotle, piparras y crujiente papada ibérico.</p>
+                                </div>
+                            </div>
+                            <div class="menu-card">
+                                <div class="badge-premium">Premium</div>
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Mr. T</h4><span class="font-bold text-lg text-brand-red">15.50 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Txuleta de vaca gallega, brioche potato, cheddar, panceta baja temperatura y salsa bourbon.</p>
+                                </div>
+                            </div>
+                            <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">El Jefe</h4><span class="font-bold text-lg text-brand-red">10.00 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Buey, rústico, lechuga, cebolla caramelizada, queso de cabra, cebolla frita y miel mostaza.</p>
+                                </div>
+                            </div>
+                            <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">La Jefa</h4><span class="font-bold text-lg text-brand-red">11.00 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Buey, brioche potato, lechuga, pulled pork bbq y cebolla frita.</p>
+                                </div>
+                            </div>
+                            <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">V.I.P (Smash)</h4><span class="font-bold text-lg text-brand-red">12.00 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Doble smash, brioche potato, doble cheddar, bacon, salsa burger y cebolla frita.</p>
+                                </div>
+                            </div>
+                             <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Trufada</h4><span class="font-bold text-lg text-brand-red">12.00 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Doble smash, brioche potato, doble cheddar, salsa mayo trufada y huevo frito.</p>
+                                </div>
+                            </div>
+                             <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Smash Clásica</h4><span class="font-bold text-lg text-brand-red">11.50 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Doble smash, brioche potato, doble cheddar, bacon, deliciosa salsa americana y pepinillo.</p>
+                                </div>
+                            </div>
+                            <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">F**king Cheese</h4><span class="font-bold text-lg text-brand-red">12.00 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Doble smash o pollo, cheddar, bacon, bbq. Todo bañado con cheddar fundido.</p>
+                                </div>
+                            </div>
+                            <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Valquiria</h4><span class="font-bold text-lg text-brand-red">13.00 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Doble ternera, cebolla, cheddar, bacon, huevo, aros, deluxe y bbq.</p>
+                                </div>
+                            </div>
+                            <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Baby</h4><span class="font-bold text-lg text-brand-red">12.00 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Doble ternera, doble cheddar, bacon, huevo, lechuga, tomate, cebolla, relish.</p>
+                                </div>
+                            </div>
+                            <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Mariachi</h4><span class="font-bold text-lg text-brand-red">12.00 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Buey o pollo, rústico. Cheddar, guacamole, sour cream, pico gallo, jalapeño, ranchera.</p>
+                                </div>
+                            </div>
+                            <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Influencer</h4><span class="font-bold text-lg text-brand-red">12.00 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Buey, red brioche, bacon, lechugas, medallón de mozzarella frito, salsa arándanos.</p>
+                                </div>
+                            </div>
+                            <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">La Bestia</h4><span class="font-bold text-lg text-brand-red">10.00 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Buey, black brioche, lechuga, tomate, cebolla caram., bacon, edam y huevo frito.</p>
+                                </div>
+                            </div>
+                             <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Mac Pollo</h4><span class="font-bold text-lg text-brand-red">10.00 €</span></div>
+                                    <p class="text-gray-600 text-sm leading-relaxed">Pollo crujiente, brioche potato, lechuga, tomate, cebolla, bacon y salsa cheddar.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. RACIONES -->
+                    <div id="menu-raciones" class="menu-section">
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Fingers Pollo (7)</h4><span class="font-bold text-lg text-brand-red">9.00 €</span></div>
+                                <p class="text-gray-600 text-sm">Tiras de pollo crujientes caseras.</p>
+                            </div>
+                            <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">1/2 Fingers (4)</h4><span class="font-bold text-lg text-brand-red">5.50 €</span></div>
+                                <p class="text-gray-600 text-sm">Media ración para abrir boca.</p>
+                            </div>
+                             <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Tequeños (7)</h4><span class="font-bold text-lg text-brand-red">10.00 €</span></div>
+                                <p class="text-gray-600 text-sm">Palitos de queso envueltos en masa crujiente.</p>
+                            </div>
+                             <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">1/2 Tequeños (4)</h4><span class="font-bold text-lg text-brand-red">6.00 €</span></div>
+                                <p class="text-gray-600 text-sm">La dosis justa de queso fundido.</p>
+                            </div>
+                             <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Elote's</h4><span class="font-bold text-lg text-brand-red">6.50 €</span></div>
+                                <p class="text-gray-600 text-sm">Mazorca frita cubierta de parmesano y tajin con mayo chipotle.</p>
+                            </div>
+                             <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Tacos (2 uds)</h4><span class="font-bold text-lg text-brand-red">9.00 €</span></div>
+                                <p class="text-gray-600 text-sm">El auténtico sabor mexicano.</p>
+                            </div>
+                             <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Alitas Clásicas</h4><span class="font-bold text-lg text-brand-red">9.00 €</span></div>
+                                <p class="text-gray-600 text-sm">7 unidades fritas al punto.</p>
+                            </div>
+                            <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Alitas Salsas</h4><span class="font-bold text-lg text-brand-red">11.00 €</span></div>
+                                <p class="text-gray-600 text-sm">Elige tu salsa: Crispy, BBQ, Búfalo o Emmy.</p>
+                            </div>
+                            <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Crispy Chicken</h4><span class="font-bold text-lg text-brand-red">9.00 €</span></div>
+                                <p class="text-gray-600 text-sm">Piezas de pollo natural estilo americano.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. NACHOS Y PATATAS -->
+                    <div id="menu-nachos" class="menu-section">
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Nachos Poblanos</h4><span class="font-bold text-lg text-brand-red">11.00 €</span></div>
+                                <p class="text-gray-600 text-sm mb-2">Salsa cheddar, pulled pork, guacamole, sour cream, pico y jalapeños.</p>
+                                <div class="text-xs text-gray-400 font-bold mt-auto pt-2 border-t">1/2 Ración: 7.00 €</div>
+                            </div>
+                             <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Nachos Clásicos</h4><span class="font-bold text-lg text-brand-red">10.00 €</span></div>
+                                <p class="text-gray-600 text-sm mb-2">Salsa cheddar, ternera, guacamole, sour cream y pico de gallo.</p>
+                                 <div class="text-xs text-gray-400 font-bold mt-auto pt-2 border-t">1/2 Ración: 6.50 €</div>
+                            </div>
+                            <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Patatas P. Pork</h4><span class="font-bold text-lg text-brand-red">12.00 €</span></div>
+                                <p class="text-gray-600 text-sm mb-2">Queso edam, cheddar, pulled pork bbq y cebolla frita.</p>
+                                 <div class="text-xs text-gray-400 font-bold mt-auto pt-2 border-t">1/2 Ración: 7.00 €</div>
+                            </div>
+                            <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Patatas Brindis</h4><span class="font-bold text-lg text-brand-red">10.00 €</span></div>
+                                <p class="text-gray-600 text-sm mb-2">Queso edam, bacon, salsa cheddar y ranchera.</p>
+                                 <div class="text-xs text-gray-400 font-bold mt-auto pt-2 border-t">1/2 Ración: 6.50 €</div>
+                            </div>
+                             <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Patatas Tex-Mex</h4><span class="font-bold text-lg text-brand-red">12.00 €</span></div>
+                                <p class="text-gray-600 text-sm mb-2">Queso edam, cheddar, ranchera, carne, pico y jalapeños.</p>
+                                 <div class="text-xs text-gray-400 font-bold mt-auto pt-2 border-t">1/2 Ración: 7.00 €</div>
+                            </div>
+                            <div class="menu-card">
+                                <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Pollo Chipotle</h4><span class="font-bold text-lg text-brand-red">11.50 €</span></div>
+                                <p class="text-gray-600 text-sm mb-2">Patata frita, contramuslo pollo, cheddar, deluxe y chipotle.</p>
+                                 <div class="text-xs text-gray-400 font-bold mt-auto pt-2 border-t">1/2 Ración: 6.50 €</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. COMBOS -->
+                    <div id="menu-combos" class="menu-section">
+                         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="menu-card group">
+                                <div class="badge-premium bg-brand-red">Pack</div>
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Combo Burger</h4><span class="font-bold text-lg text-brand-red">22.00 €</span></div>
+                                    <p class="text-gray-600 text-sm">2 Hamburguesas clásicas completas + Patatas Tex Mex + Nachos.</p>
+                                </div>
+                            </div>
+
+                             <div class="menu-card group">
+                                <div class="badge-premium bg-brand-red">Pack</div>
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Combo 2.0</h4><span class="font-bold text-lg text-brand-red">22.00 €</span></div>
+                                    <p class="text-gray-600 text-sm">2 Burgers simples + Patatas + Alitas + Nachos rellenos.</p>
+                                </div>
+                            </div>
+
+                             <div class="menu-card group">
+                                <div class="badge-premium bg-brand-red">Pack</div>
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Combo Gamberro</h4><span class="font-bold text-lg text-brand-red">22.00 €</span></div>
+                                    <p class="text-gray-600 text-sm">2 Burgers simples + Patatas bañadas en cheddar y bacon.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. ENSALADAS -->
+                    <div id="menu-ensaladas" class="menu-section">
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Ensalada César</h4><span class="font-bold text-lg text-brand-red">9.00 €</span></div>
+                                    <p class="text-gray-600 text-sm">Fingers pollo, bacon, lechuga, parmesano, pan tostado y salsa césar.</p>
+                                </div>
+                            </div>
+                             <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Ensalada Brindis</h4><span class="font-bold text-lg text-brand-red">10.00 €</span></div>
+                                    <p class="text-gray-600 text-sm">Mix lechugas, cebolla caramelizada, queso cabra, mostaza y frutos secos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. BEBIDAS Y POSTRES (REDIMENSIONADO Y ESTILIZADO) -->
+                    <div id="menu-bebidas" class="menu-section">
+                         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- POSTRES -->
+                            <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Tarta Casera</h4><span class="font-bold text-lg text-brand-red">4.80 €</span></div>
+                                    <p class="text-gray-600 text-sm">Pregunta por nuestra selección del día.</p>
+                                </div>
+                            </div>
+                            <div class="menu-card">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2"><h4 class="font-header font-bold text-xl uppercase">Helados</h4><span class="font-bold text-lg text-brand-red">4.80 €</span></div>
+                                    <p class="text-gray-600 text-sm">Variedad de sabores refrescantes.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- CERVEZAS Y BEBIDAS -->
+                            <div class="menu-card">
+                                <h4 class="font-header font-bold text-xl uppercase mb-4 text-brand-black border-b border-gray-100 pb-2">Cervezas Import.</h4>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Paulaner</span> <span class="text-brand-red font-bold">4.80 €</span></div>
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Judas</span> <span class="text-brand-red font-bold">5.00 €</span></div>
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Guinnes</span> <span class="text-brand-red font-bold">3.80 €</span></div>
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Coronita</span> <span class="text-brand-red font-bold">3.20 €</span></div>
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Desperados</span> <span class="text-brand-red font-bold">3.20 €</span></div>
+                                </div>
+                            </div>
+                             <div class="menu-card">
+                                <h4 class="font-header font-bold text-xl uppercase mb-4 text-brand-black border-b border-gray-100 pb-2">Cervezas Nac.</h4>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Amstel Oro</span> <span class="text-brand-red font-bold">3.20 €</span></div>
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Cañón</span> <span class="text-brand-red font-bold">3.40 €</span></div>
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Jarra</span> <span class="text-brand-red font-bold">4.00 €</span></div>
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Caña</span> <span class="text-brand-red font-bold">2.50 €</span></div>
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Tercio</span> <span class="text-brand-red font-bold">2.50 €</span></div>
+                                </div>
+                            </div>
+                            <div class="menu-card">
+                                <h4 class="font-header font-bold text-xl uppercase mb-4 text-brand-black border-b border-gray-100 pb-2">Refrescos</h4>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Coca Cola</span> <span class="text-brand-red font-bold">2.50 €</span></div>
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Fanta/Sprite</span> <span class="text-brand-red font-bold">2.50 €</span></div>
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Nestea/Agua</span> <span class="text-brand-red font-bold">2.50 €</span></div>
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Aquarius</span> <span class="text-brand-red font-bold">2.50 €</span></div>
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Zumos</span> <span class="text-brand-red font-bold">2.40 €</span></div>
+                                </div>
+                            </div>
+                             <div class="menu-card">
+                                <h4 class="font-header font-bold text-xl uppercase mb-4 text-brand-black border-b border-gray-100 pb-2">Varios</h4>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Tinto Verano</span> <span class="text-brand-red font-bold">4.80 €</span></div>
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Calimocho</span> <span class="text-brand-red font-bold">4.30 €</span></div>
+                                    <div class="flex justify-between items-center"><span class="font-bold text-brand-black">Mosto</span> <span class="text-brand-red font-bold">2.60 €</span></div>
+                                </div>
+                            </div>
+                         </div>
+                    </div>
+                
+                </div> <!-- End Track -->
+            </div> <!-- End Wrapper -->
+        </div>
+    </section>
+
+    <!-- GALERIA INSTABRINDIS (MARQUEE INFINITO & PAUSA AL HOVER) -->
+    <div class="w-full bg-brand-black relative z-20 border-y-4 border-brand-red overflow-hidden">
+         <div class="container mx-auto px-4 py-12">
+             <div class="text-center mb-10">
+                 <h3 class="font-display text-white text-3xl md:text-5xl uppercase tracking-wide">Insta<span class="text-brand-red">Brindis</span></h3>
+                 <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm tracking-widest uppercase mt-3 block font-bold">@brindisburger_valladolid</a>
+             </div>
+
+            <div class="w-full relative overflow-hidden">
+                <!-- Wrapper que anima el scroll -->
+                <div class="flex animate-scroll hover-pause gap-8 w-max">
+                    <!-- SET 1 -->
+                    <div class="flex gap-8 shrink-0">
+                        <div class="w-80 h-80 relative rounded-sm overflow-hidden group border border-gray-800">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Burger">
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa-brands fa-instagram text-brand-red text-4xl"></i>
+                            </div>
+                        </div>
+                         <div class="w-80 h-80 relative rounded-sm overflow-hidden group border border-gray-800">
+                            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Local">
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa-brands fa-instagram text-brand-red text-4xl"></i>
+                            </div>
+                        </div>
+                        <div class="w-80 h-80 relative rounded-sm overflow-hidden group border border-gray-800">
+                            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Food">
+                             <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa-brands fa-instagram text-brand-red text-4xl"></i>
+                            </div>
+                        </div>
+                        <div class="w-80 h-80 relative rounded-sm overflow-hidden group border border-gray-800">
+                            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Drinks">
+                             <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa-brands fa-instagram text-brand-red text-4xl"></i>
+                            </div>
+                        </div>
+                         <div class="w-80 h-80 relative rounded-sm overflow-hidden group border border-gray-800">
+                            <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Detail">
+                             <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa-brands fa-instagram text-brand-red text-4xl"></i>
+                            </div>
+                        </div>
+                        <div class="w-80 h-80 relative rounded-sm overflow-hidden group border border-gray-800">
+                            <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Dessert">
+                             <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa-brands fa-instagram text-brand-red text-4xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SET 2 (DUPLICADO) -->
+                     <div class="flex gap-8 shrink-0">
+                        <div class="w-80 h-80 relative rounded-sm overflow-hidden group border border-gray-800">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Burger">
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa-brands fa-instagram text-brand-red text-4xl"></i>
+                            </div>
+                        </div>
+                         <div class="w-80 h-80 relative rounded-sm overflow-hidden group border border-gray-800">
+                            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Local">
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa-brands fa-instagram text-brand-red text-4xl"></i>
+                            </div>
+                        </div>
+                        <div class="w-80 h-80 relative rounded-sm overflow-hidden group border border-gray-800">
+                            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Food">
+                             <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa-brands fa-instagram text-brand-red text-4xl"></i>
+                            </div>
+                        </div>
+                        <div class="w-80 h-80 relative rounded-sm overflow-hidden group border border-gray-800">
+                            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Drinks">
+                             <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa-brands fa-instagram text-brand-red text-4xl"></i>
+                            </div>
+                        </div>
+                         <div class="w-80 h-80 relative rounded-sm overflow-hidden group border border-gray-800">
+                            <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Detail">
+                             <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa-brands fa-instagram text-brand-red text-4xl"></i>
+                            </div>
+                        </div>
+                        <div class="w-80 h-80 relative rounded-sm overflow-hidden group border border-gray-800">
+                            <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Dessert">
+                             <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <i class="fa-brands fa-instagram text-brand-red text-4xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN UBICACIÓN -->
+    <section id="ubicacion" class="py-24 bg-brand-black text-white relative">
+        <div class="container mx-auto px-4 relative z-10">
+             <div class="grid lg:grid-cols-2 gap-12 items-center">
+                 <div data-aos="fade-right">
+                    <h2 class="text-5xl md:text-7xl font-display uppercase mb-6 leading-none">
+                        Tu Próximo <br> <span class="text-brand-red">Destino</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-8 max-w-md font-light">
+                        El lugar donde el buen ambiente y la buena comida se encuentran. Ven a visitarnos en el corazón de Valladolid.
+                    </p>
+                    
+                    <div class="space-y-6 border-l-2 border-gray-800 pl-6">
+                        <div class="group">
+                            <h4 class="font-header text-xl text-white uppercase tracking-wider mb-2 group-hover:text-brand-red transition-colors">Dirección</h4>
+                            <p class="text-gray-400">C. Gral. Shelly, 13, 47013 Valladolid</p>
+                        </div>
+                        <div class="group">
+                            <h4 class="font-header text-xl text-white uppercase tracking-wider mb-2 group-hover:text-brand-red transition-colors">Reservas</h4>
+                            <p class="text-gray-400">983 58 37 52</p>
+                        </div>
+                        
+                        <div class="pt-4">
+                            <h4 class="font-header text-xl text-white uppercase tracking-wider mb-4">Horarios</h4>
+                            <div class="grid grid-cols-[100px_1fr] gap-y-2 text-sm text-gray-400">
+                                <span class="font-bold text-white">Lunes</span> <span class="text-brand-red">Cerrado</span>
+                                <span class="font-bold text-white">M - J</span> <span>12:00 – 16:00 / 19:00 – 23:30</span>
+                                <span class="font-bold text-white">V - S</span> <span>12:00 – 16:00 / 19:00 – 24:00</span>
+                                <span class="font-bold text-white">Domingo</span> <span>12:00 – 16:00 / 19:00 – 23:30</span>
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+
+                 <div class="h-[500px] w-full relative bg-gray-800 rounded-sm overflow-hidden shadow-2xl border-4 border-gray-800 grayscale hover:grayscale-0 transition-all duration-700" data-aos="fade-left">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2982.688325656738!2d-4.728966823485154!3d41.61937987127114!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd476b761a7a0001%3A0x7f4f0c0b0b0b0b0b!2sC.%20Gral.%20Shelly%2C%2013%2C%2047013%20Valladolid%2C%20Spain!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                 </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN RESEÑAS -->
+    <section id="resenas" class="py-24 bg-white">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-16">
+                <i class="fa-solid fa-quote-left text-4xl text-brand-red mb-4"></i>
+                <h2 class="text-5xl md:text-7xl font-display uppercase text-brand-black">Client Love</h2>
+                <div class="flex justify-center items-center gap-2 mt-4">
+                    <div class="flex text-brand-red text-xl"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                    <span class="font-bold font-header text-lg ml-2">4.5/5 en Google</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-brand-cream p-8 relative mt-6 hover:-translate-y-2 transition-transform duration-300 menu-card">
+                    <div class="absolute -top-6 left-8 w-12 h-12 bg-brand-black text-white flex items-center justify-center font-bold text-xl rounded-sm">L</div>
+                    <p class="mt-4 text-gray-600 italic leading-relaxed font-serif">"Las hamburguesas de este sitio están increíbles. Es un sitio al que solemos recurrir muy a menudo. Todo lo que hemos probado de la carta está increíble."</p>
+                    <div class="mt-6 border-t border-gray-200 pt-4 font-header font-bold uppercase text-sm tracking-wider">Lucía Jiménez</div>
+                </div>
+
+                <div class="bg-brand-black text-white p-8 relative mt-6 hover:-translate-y-2 transition-transform duration-300 shadow-xl menu-card !bg-brand-black !border-none">
+                    <div class="absolute -top-6 left-8 w-12 h-12 bg-brand-red text-white flex items-center justify-center font-bold text-xl rounded-sm">A</div>
+                    <p class="mt-4 text-gray-300 italic leading-relaxed font-serif">"Siempre una opción acertada. La relación calidad-precio es bastante razonable. Seguiré volviendo, eso es seguro."</p>
+                    <div class="mt-6 border-t border-gray-700 pt-4 font-header font-bold uppercase text-sm tracking-wider">Adrian Recio</div>
+                </div>
+
+                <div class="bg-brand-cream p-8 relative mt-6 hover:-translate-y-2 transition-transform duration-300 menu-card">
+                    <div class="absolute -top-6 left-8 w-12 h-12 bg-brand-black text-white flex items-center justify-center font-bold text-xl rounded-sm">M</div>
+                    <p class="mt-4 text-gray-600 italic leading-relaxed font-serif">"Buena variedad de hamburguesas con mucha calidad. Pedimos la Jefe y la Mariachi con carne de buey. Volveré sin duda."</p>
+                    <div class="mt-6 border-t border-gray-200 pt-4 font-header font-bold uppercase text-sm tracking-wider">Anselmo Santiago</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-black text-white border-t border-gray-900">
+        <div class="container mx-auto px-4 py-16">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-10">
+                <div class="text-center md:text-left">
+                    <a href="#" class="text-4xl font-header font-bold tracking-widest uppercase block mb-2">BRINDIS <span class="text-brand-red">BURGER</span></a>
+                    <p class="text-gray-500 text-sm tracking-wider uppercase">Authentic Burger Experience • Est. 2014</p>
+                </div>
+                
+                <div class="flex gap-6">
+                    <a href="#" class="w-12 h-12 border border-gray-700 flex items-center justify-center hover:bg-brand-red hover:border-brand-red hover:text-white transition-all duration-300 text-gray-400"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    <a href="#" class="w-12 h-12 border border-gray-700 flex items-center justify-center hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all duration-300 text-gray-400"><i class="fa-brands fa-facebook-f text-xl"></i></a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center md:text-left flex flex-col md:flex-row justify-between text-gray-600 text-xs uppercase tracking-widest">
+                <p>&copy; 2024 Brindis Burger. Todos los derechos reservados.</p>
+                <p class="mt-2 md:mt-0">Diseñado con <i class="fa-solid fa-heart text-brand-red"></i> en Valladolid</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script> 
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        AOS.init({ once: true, duration: 800, offset: 50 });
+
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Lógica de Slider Simplificada
+        // AÑADIDO 'ensaladas' al array
+        const categoryOrder = ['burgers', 'raciones', 'nachos', 'combos', 'ensaladas', 'bebidas'];
+        
+        function filterMenu(category) {
+            const index = categoryOrder.indexOf(category);
+            const track = document.getElementById('menu-track');
+            const wrapper = document.getElementById('menu-wrapper');
+            const activeSection = document.getElementById('menu-' + category);
+            
+            // 1. Mover el track
+            track.style.transform = `translateX(-${index * 100}%)`;
+            
+            // 2. Ajustar altura (Inmediato)
+            if (activeSection) {
+                wrapper.style.height = activeSection.offsetHeight + 'px';
+            }
+
+            // 3. Estilos de botones
+            const buttons = document.querySelectorAll('.cat-btn');
+            buttons.forEach(btn => {
+                btn.className = 'cat-btn bg-white text-brand-black border border-gray-200 px-6 py-3 rounded-full font-header uppercase tracking-wider whitespace-nowrap hover:border-brand-black transition-all text-sm hover:shadow-md cursor-pointer';
+            });
+
+            const activeBtn = document.querySelector(`button[onclick="filterMenu('${category}')"]`);
+            if(activeBtn) {
+                activeBtn.className = 'cat-btn bg-brand-black text-white px-6 py-3 rounded-full font-header uppercase tracking-wider whitespace-nowrap hover:bg-brand-red transition-all text-sm shadow-md ring-offset-2 focus:ring-2 ring-brand-black cursor-pointer';
+            }
+
+            // 4. Scroll suave si es necesario
+            lenis.scrollTo('#menu-anchor', { offset: 0 });
+        }
+
+        // Ajuste inicial
+        window.addEventListener('load', () => {
+            const active = document.getElementById('menu-burgers');
+            const wrapper = document.getElementById('menu-wrapper');
+            if(active && wrapper) {
+                wrapper.style.height = active.offsetHeight + 'px';
+            }
+        });
+        
+    </script>
+</body>
+</html>
